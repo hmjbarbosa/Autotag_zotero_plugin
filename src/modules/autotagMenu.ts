@@ -76,7 +76,9 @@ function debug(msg: string) {
 }
 
 function showError(win: _ZoteroTypes.MainWindow, title: string, e: unknown) {
-  const msg = e instanceof Error ? e.stack || e.message : String(e);
+  //const msg = e instanceof Error ? e.stack || e.message : String(e);
+  // make error messages more useful by preferring the .message over the .stack
+  const msg = e instanceof Error ? e.message || e.stack : String(e);
   debug(`Autotag: ${title}: ${msg}`);
   try {
     (Zotero as any).logError?.(e);

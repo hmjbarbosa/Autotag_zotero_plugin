@@ -158,7 +158,10 @@ async function callLLMForTags(prompt: string): Promise<LLMTagResult> {
 
   let parsed: any;
   try {
-    parsed = JSON.parse(content);
+    //parsed = JSON.parse(content);
+    // the LLM might still return JSON wrapped in markdown, code fences, etc.
+    let cleaned = content.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+    parsed = JSON.parse(cleaned);
   } catch {
     throw new Error(
       `Invalid JSON returned by ${provider.name} (${model}):\n` +
